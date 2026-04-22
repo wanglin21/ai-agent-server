@@ -4,13 +4,18 @@ from typing import Optional
 
 
 class EnvSettings(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore"  # 忽略 .env 中未定义的字段
-    )
+  llm_key_local: str = Field(..., env="LLM_KEY_LOCAL")
+  llm_key_huoshan: str = Field(..., env="LLM_KEY_HUOSHAN")
+  llm_key_bailian: str = Field(..., env="LLM_KEY_BAILIAN")
+  llm_key_deepseek: str = Field(..., env="LLM_KEY_DEEPSEEK")
 
-    server_port: int = Field(..., env="SERVER_PORT")
+  server_port: int = Field(..., env="SERVER_PORT")
+
+
+  class Config:
+    env_file = ".env"
+    env_file_encoding = "utf-8"
+    extra="ignore"  # 忽略 .env 中未定义的字段
 
 
 env = EnvSettings()
