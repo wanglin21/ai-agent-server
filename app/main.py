@@ -6,6 +6,7 @@ from fastapi.openapi.docs import get_swagger_ui_oauth2_redirect_html, get_redoc_
 from fastapi.responses import RedirectResponse
 from langchain.chat_models import init_chat_model
 from langserve import add_routes
+from starlette.middleware.cors import CORSMiddleware
 from starlette.staticfiles import StaticFiles
 
 from app.config.env import env
@@ -16,7 +17,7 @@ from app.utils.get_local_ips import get_local_ips
 from app.utils.llm_utils import create_llm
 
 """
-app/main.py 负责创建FastAPI的实例对象app  
+app/main.py 负责创建FastAPI的实例对象app
 """
 
 @asynccontextmanager
@@ -35,4 +36,12 @@ app = FastAPI(
 for add_route_func in routes:
   add_route_func(app)
 
-print("/*---------------------------------------main-------------------------------------------*/")
+if env.server_enable_cors:
+  app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["*"],
+  )
