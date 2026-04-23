@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from starlette.staticfiles import StaticFiles
 
 from app.config.env import env
+from app.controller.add_graph_proxy_route import add_graph_proxy_route
 from app.utils.get_local_ips import get_local_ips
 from app.utils.llm_utils import create_llm
 
@@ -117,6 +118,7 @@ model = init_chat_model(
 
 add_routes(app=app, runnable=model, path="/doubao")
 
+add_graph_proxy_route(app)
 
 if __name__ == "__main__":
   import uvicorn
