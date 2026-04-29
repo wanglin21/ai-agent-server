@@ -1,6 +1,9 @@
+from dataclasses import Field
+
 from fastapi import FastAPI
 from langchain.chat_models import init_chat_model
 from langserve import add_routes
+from pydantic import BaseModel, Field as PydanticField
 
 from app.utils.llm_utils import create_llm
 
@@ -35,3 +38,16 @@ def add_test_route(app: FastAPI):
 
   add_routes(app=app, runnable=model, path="/doubao")
   add_routes(app=app, runnable=create_llm("bailian-qwen-turbo"), path="/qwen-turbo")
+
+  @app.get("/double")
+  async def double(num: int):
+    return { "result": num * 2 }
+
+  @app.post("/items/create")
+  async def read_item(record: ItemCreateSchema):
+    return { "record": record }
+
+
+class ItemCreateSchema(BaseModel):
+    name: str = PydanticField(..., description="名称")
+    age: int | None = PydanticField(default=None, description="年龄")

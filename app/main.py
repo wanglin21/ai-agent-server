@@ -36,6 +36,9 @@ app = FastAPI(
 for add_route_func in routes:
   add_route_func(app)
 
+for num in range(10):
+  print(num)
+
 if env.server_enable_cors:
   app.add_middleware(
     CORSMiddleware,
