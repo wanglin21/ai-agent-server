@@ -15,6 +15,7 @@ from app.controller.add_graph_proxy_route import add_graph_proxy_route
 from app.routes import routes
 from app.utils.get_local_ips import get_local_ips
 from app.utils.llm_utils import create_llm
+from app.utils.mysql_utils import check_database_connection
 
 """
 app/main.py 负责创建FastAPI的实例对象app
@@ -23,8 +24,13 @@ app/main.py 负责创建FastAPI的实例对象app
 @asynccontextmanager
 async def lifespan(app: FastAPI):
   print(f"应用启动：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
+  async_engine = await check_database_connection()
+
   yield
   print(f"应用销毁：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
+  await async_engine.dispose()
 
 
 app = FastAPI(
@@ -35,9 +41,6 @@ app = FastAPI(
 
 for add_route_func in routes:
   add_route_func(app)
-
-for num in range(10):
-  print(num)
 
 if env.server_enable_cors:
   app.add_middleware(

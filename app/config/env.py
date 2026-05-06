@@ -4,6 +4,12 @@ from typing import Optional
 
 
 class EnvSettings(BaseSettings):
+  db_host: str = Field(..., env="DB_HOST")
+  db_port: str = Field(..., env="DB_PORT")
+  db_username: str = Field(..., env="DB_USERNAME")
+  db_password: str = Field(..., env="DB_PASSWORD")
+  db_database: str = Field(..., env="DB_DATABASE")
+
   llm_key_local: str = Field(..., env="LLM_KEY_LOCAL")
   llm_key_huoshan: str = Field(..., env="LLM_KEY_HUOSHAN")
   llm_key_bailian: str = Field(..., env="LLM_KEY_BAILIAN")
@@ -15,7 +21,7 @@ class EnvSettings(BaseSettings):
 
   class Config:
     env_file = ".env"
-    env_file_encoding = "utf-8"
+    env_file_encoding = "utf-8" 
     extra="ignore"  # 忽略 .env 中未定义的字段
 
 
