@@ -17,9 +17,9 @@ if __name__ == "__main__":
   print("\n")  # 空行美化输出
 
   """
-  uvicorn.run() 启动了一个异步事件循环来处理 HTTP 请求，
-  这个循环会一直运行直到服务器被手动停止（比如按下 Ctrl+C）。
-  因此，uvicorn.run() 之后的代码不会被执行，直到服务器关闭。
+uvicorn.run() 启动了一个异步事件循环来处理 HTTP 请求，
+这个循环会一直运行直到服务器被手动停止（比如按下 Ctrl+C）。
+因此，uvicorn.run() 之后的代码不会被执行，直到服务器关闭。
   """
   # 启动Uvicorn服务器
   uvicorn.run("app.main:app", host="0.0.0.0", port=port)

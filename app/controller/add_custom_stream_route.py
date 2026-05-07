@@ -35,7 +35,6 @@ def add_custom_stream_route(app: FastAPI):
       异步生成器函数，实现流式响应
       使用 astream 方法流式执行工作流，实时返回每个节点的执行结果
       """
-
       async for chunk in graph.astream(
         input={},  # 空输入，工作流从 START 节点自动开始
         config=config,  # 配置线程 ID，支持状态持久化和恢复

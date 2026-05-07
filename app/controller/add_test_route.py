@@ -1,12 +1,12 @@
 import asyncio
 import os
 import time
-from dataclasses import Field
 
 from fastapi import FastAPI
 from langchain.chat_models import init_chat_model
 from langserve import add_routes
-from pydantic import BaseModel, Field as PydanticField
+from pydantic import BaseModel, Field
+from starlette.requests import Request
 
 from app.utils.llm_utils import create_llm
 
@@ -42,19 +42,14 @@ def add_test_route(app: FastAPI):
   add_routes(app=app, runnable=model, path="/doubao")
   add_routes(app=app, runnable=create_llm("bailian-qwen-turbo"), path="/qwen-turbo")
 
-  @app.get("/double")
-  async def double(num: int):
-    return { "result": num * 2 }
-
-  @app.post("/items/create")
-  async def read_item(record: ItemCreateSchema):
-    return { "record": record }
-
+  # 演示能够立即响应的接口
   @app.get("/test")
-  async def test():
+  async def test(request: Request):
+    print(f"用户的IP地址：{request.client.host}")
     print(f"Process {os.getpid()} handling /test")
     return {"message": "Hello World"}
 
+  # 演示能够同步阻塞延迟的接口
   @app.get("/sync_delay")
   async def sync_delay(delay: int = 1):
     """同步延迟delay秒"""
@@ -62,16 +57,10 @@ def add_test_route(app: FastAPI):
     time.sleep(delay)
     return {"hello": "world"}
 
+  # 演示能够异步等待延迟接口
   @app.get("/async_delay")
   async def async_delay(delay: int = 1):
     """异步延迟delay秒"""
     print(f"Process {os.getpid()} handling /async_delay")
     await asyncio.sleep(delay)
     return {"hello": "world"}
-
-
-class ItemCreateSchema(BaseModel):
-    name: str = PydanticField(..., description="名称")
-    age: int | None = PydanticField(default=None, description="年龄")
-
-

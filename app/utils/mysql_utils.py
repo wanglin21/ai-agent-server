@@ -36,7 +36,6 @@ async_session = sessionmaker(
 
 
 # 作用：用于在接口中注入得到会话实例对象session，在接口执行完毕之后，自动执行close动作关闭会话
-# @XXX 依赖注入？depends？
 async def get_async_session() -> AsyncSession:
   async with async_session() as session:
     yield session
