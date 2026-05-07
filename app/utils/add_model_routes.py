@@ -75,9 +75,7 @@ def add_model_routes(app: FastAPI, clazz: type[BasicModel], route_prefix: str):
       new_obj.id = str(uuid.uuid4())
     session.add(new_obj)
     await session.commit()
-    return {
-      "result": new_obj
-    }
+    return {"result": new_obj}
 
   @router.post('/update')
   async def _update(body: UpdateBodySchema, session: AsyncSessionDep):
@@ -85,21 +83,13 @@ def add_model_routes(app: FastAPI, clazz: type[BasicModel], route_prefix: str):
     更新记录
     """
     edit_obj = body.row
-    if not edit_obj.id:
-      raise HTTPException(status_code=500, detail="Update row id can not be empty")
-
     query = select(clazz).where(clazz.id == edit_obj.id)
     result = await session.execute(query)
     query_cls = result.scalars().first()
     if not query_cls:
       raise HTTPException(status_code=500, detail=f"Update row with id:{edit_obj.id} not found")
 
-    # 最差的方案：只能全量更新（相对比就是按需更新）
-    # 最好的方案：两种都支持
-
-    # 按需更新，排除掉没有设置值的字段
     update_data_exclude_true = edit_obj.model_dump(exclude_unset=True, exclude={'id'})
-    # 全量更新，包含没有设置值的字段
     update_data_exclude_false = edit_obj.model_dump(exclude={'id'})
 
     print(f"update_data_exclude_true: {update_data_exclude_true}")
@@ -110,9 +100,7 @@ def add_model_routes(app: FastAPI, clazz: type[BasicModel], route_prefix: str):
       setattr(query_cls, field, value)
     session.add(query_cls)
     await session.commit()
-    return {
-      "result": query_cls
-    }
+    return {"result": query_cls}
 
   @router.post('/delete')
   async def _delete(body: clazz, session: AsyncSessionDep):

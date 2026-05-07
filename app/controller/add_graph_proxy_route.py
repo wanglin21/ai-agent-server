@@ -23,10 +23,10 @@ def add_graph_proxy_route(app: FastAPI):
   """
   将自定义工作流注册为 FastAPI 的流式接口
   """
-  graph = create_graph()
+
   add_routes(
     app=app,
-    runnable=graph,
+    runnable=create_graph(),
     path="/graph_proxy",
     per_req_config_modifier=PER_REQ_CONFIG_MODIFIER,
   )

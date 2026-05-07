@@ -6,13 +6,12 @@ from sqlmodel import Field, select
 
 from app.model.BasicModel import BasicModel
 from app.model.LlmDemoModel import LlmDemoModel
-
 from app.utils.model_utils import FormattedDatetime
 from app.utils.mysql_utils import AsyncSessionDep
 
 
 def add_complex_search_route(app: FastAPI):
-  @app.post('/general/llm_demo/search')
+  @app.post('/llm_demo/search')
   async def _search(
     session: AsyncSessionDep,
     body: SearchQuerySchema,

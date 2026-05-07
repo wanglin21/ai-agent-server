@@ -1,6 +1,6 @@
 import datetime
 from pathlib import Path
-from typing import Callable, Awaitable
+from typing import Optional, Callable, Awaitable
 
 import aiofiles
 from anyio._core._fileio import ReadableBuffer
@@ -9,6 +9,7 @@ from sqlmodel import Field
 
 from app.config.env import env
 from app.model.BasicModel import BasicModel
+from app.utils.model_utils import to_obj
 from app.utils.mysql_utils import AsyncSessionDep
 from app.utils.next_id import next_id
 from app.utils.path_join import path_join
@@ -45,7 +46,7 @@ class FileSaveService:
       id=id,
       file_record=file_record,
     )
-    return {"result": file_cls}
+    return {"result": file_cls.model_dump()}
 
 
 async def async_save_file(
@@ -100,7 +101,7 @@ async def async_save_file(
     "path": file_public_path,
     **file_record,
   }
-  new_file_obj = FileModel.to_obj(file_dict)
+  new_file_obj = to_obj(FileModel, file_dict)
   session.add(new_file_obj)
   await session.commit()
   return new_file_obj

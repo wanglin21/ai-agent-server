@@ -5,8 +5,6 @@ import time
 from fastapi import FastAPI
 from langchain.chat_models import init_chat_model
 from langserve import add_routes
-from pydantic import BaseModel, Field
-from starlette.requests import Request
 
 from app.utils.llm_utils import create_llm
 
@@ -40,16 +38,12 @@ def add_test_route(app: FastAPI):
   )
 
   add_routes(app=app, runnable=model, path="/doubao")
-  add_routes(app=app, runnable=create_llm("bailian-qwen-turbo"), path="/qwen-turbo")
 
-  # 演示能够立即响应的接口
   @app.get("/test")
-  async def test(request: Request):
-    print(f"用户的IP地址：{request.client.host}")
+  async def test():
     print(f"Process {os.getpid()} handling /test")
     return {"message": "Hello World"}
 
-  # 演示能够同步阻塞延迟的接口
   @app.get("/sync_delay")
   async def sync_delay(delay: int = 1):
     """同步延迟delay秒"""
@@ -57,7 +51,6 @@ def add_test_route(app: FastAPI):
     time.sleep(delay)
     return {"hello": "world"}
 
-  # 演示能够异步等待延迟接口
   @app.get("/async_delay")
   async def async_delay(delay: int = 1):
     """异步延迟delay秒"""

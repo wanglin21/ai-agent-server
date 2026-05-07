@@ -18,7 +18,7 @@ current_datetime = lambda: datetime.now(beijing_timezone)
 # /*---------------------------------------datetime-------------------------------------------*/
 
 # 日期时间格式
-DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S" # YYYY-MM-DD HH:mm:ss
+DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 
 # 辅助函数：将 datetime 格式化为字符串
@@ -134,3 +134,12 @@ def to_camel(snake_str: str) -> str:
   # We capitalize the first letter of each component except the first one
   # and join them to form the camelCase string.
   return components[0] + ''.join(x.title() for x in components[1:])
+
+
+# 将SqlModel子类实例转化为字典
+def to_dict(obj: BaseModel):
+  return obj.model_dump_json(by_alias=True)
+
+# 将字典转化为SqlModel子类实例对象
+def to_obj(clazz: type[SQLModel], json_data: dict):
+  return clazz.model_validate(json_data)
